@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentals of Rocket Science - Monograph</title>
+    
+    <!-- MathJax Configuration (Using Tex-AMS for scientific notation) -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                packages: {'[+]': ['ams']}
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <!-- Basic, plain structure for separation -->
+    <style>
+        /* General look and feel */
+        body {
+            font-family: 'Inter', sans-serif; /* A more modern, technical font */
+            margin: 20px;
+            background-color: #f4f7f9;
+            color: #1a202c;
+        }
+        #container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        
+        /* Sidebar (TOC) */
+        #sidebar {
+            width: 280px;
+            float: left;
+            padding-right: 20px;
+            border-right: 2px solid #e2e8f0;
+            margin-right: 20px;
+        }
+        #content-area {
+            overflow: hidden; /* Contains the floating sidebar */
+            padding: 10px;
+        }
+        
+        /* Navigation Links */
+        .nav-link {
+            cursor: pointer;
+            display: block;
+            margin: 8px 0;
+            padding: 4px;
+            text-decoration: none; 
+            color: #4a5568;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .nav-link:hover {
+            background-color: #f7fafc;
+            color: #2b6cb0; /* Blue hover for a technical feel */
+        }
+        .nav-link.active {
+            font-weight: 700;
+            color: #2b6cb0;
+            background-color: #ebf8ff;
+            text-decoration: none;
+        }
+        
+        /* Content Styling */
+        pre {
+            background-color: #1a202c;
+            color: #a0aec0;
+            border: 1px solid #2d3748;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+        h2 { 
+            border-bottom: 2px solid #a0aec0; 
+            padding-bottom: 5px; 
+            margin-top: 30px;
+            color: #2d3748;
+        }
+        h3 { margin-top: 20px; color: #4a5568; }
+        .chapter-title-main { font-size: 28pt; margin-bottom: 5px; color: #2b6cb0; }
+
+        /* Abstract/Cover Section */
+        .cover-image {
+            width: 100%; 
+            max-width: 200px; /* Smaller max width for cover image */
+            height: auto; 
+            border: 2px solid #2d3748;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #sidebar {
+                width: 100%;
+                float: none;
+                border-right: none;
+                border-bottom: 2px solid #e2e8f0;
+                margin-right: 0;
+                padding-bottom: 15px;
+            }
+            #main-content {
+                margin-top: 20px;
+            }
+            #abstract-cover-container div {
+                float: none !important;
+                width: 100% !important;
+                margin-right: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+
+        <!-- Sidebar / Table of Contents (TOC) -->
+        <aside id="sidebar">
+            <h2 style="font-size: 1.5rem; color: #2b6cb0; border-bottom: none; margin-bottom: 10px;">Rocket Science Monograph</h2>
+            <nav id="toc-nav">
+                <a class="nav-link active" onclick="loadPage('home')">Home / Abstract</a>
+                
+                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">I. Principles of Flight</p>
+                <a class="nav-link" onclick="loadPage('chapter-1')">1. The Tsiolkovsky Rocket Equation ($\Delta v$)</a>
+                <a class="nav-link" onclick="loadPage('chapter-2')">2. Atmospheric Flight and Aerodynamics</a>
+
+                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">II. Propulsion Systems</p>
+                <a class="nav-link" onclick="loadPage('chapter-3')">3. Liquid Propellant Rocket Engines (LPRE)</a>
+                <a class="nav-link" onclick="loadPage('chapter-4')">4. Solid Rocket Boosters (SRBs)</a>
+                <a class="nav-link" onclick="loadPage('chapter-5')">5. Advanced Electric Propulsion</a>
+
+                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">III. Orbital Mechanics</p>
+                <a class="nav-link" onclick="loadPage('chapter-6')">6. Keplerian Orbits and Conic Sections</a>
+                <a class="nav-link" onclick="loadPage('chapter-7')">7. Hohmann Transfers and Rendezvous</a>
+
+                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">IV. Vehicle Design</p>
+                <a class="nav-link" onclick="loadPage('chapter-8')">8. Structural Loads and Material Science</a>
+                <a class="nav-link" onclick="loadPage('chapter-9')">9. Guidance, Navigation, and Control (GNC)</a>
+                <a class="nav-link" onclick="loadPage('chapter-10')">10. Trajectory Optimization and Staging</a>
+                
+                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">V. Resources</p>
+                <a class="nav-link" onclick="loadPage('bibliography')">Bibliography / Standards</a>
+                <a class="nav-link" onclick="loadPage('assets')">Source Code / Assets</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <div id="content-area">
+                <!-- Content is rendered here by JavaScript -->
+            </div>
+            
+            <!-- Footer -->
+            <footer style="clear: both; text-align: center; margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 10px; font-size: small; color: #718096;">
+                <p>&copy; 2024. Fundamentals of Rocket Science. Published as a Technical Monograph.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // --- Single-File Navigation Logic (Simulating multiple pages) ---
+        let currentPage = 'home';
+        const contentArea = document.getElementById('content-area');
+        
+        // --- Content Templates (Simulating separate HTML files) ---
+        const contentTemplates = {
+            'home': `
+                <div id="abstract-cover-container" style="margin-bottom: 20px; overflow: hidden;">
+                    <div style="float: left; width: 30%; margin-right: 2%;">
+                        <img src="jet.png" onerror="this.onerror=null; this.src='https://placehold.co/300x450/2b6cb0/ffffff?text=Rocket+Science';" alt="Book Cover: Fundamentals of Rocket Science" class="cover-image">
+                        <h3 class="chapter-title-main" style="margin-top: 15px; font-weight: bold;">Fundamentals of Rocket Science</h3>
+                        <p style="font-style: italic; margin-bottom: 15px;">Propulsion, Dynamics, and Orbital Mechanics for Launch Vehicles</p>
+                        <p><strong>Author:</strong> Medhat ullah (Mock)</p>
+                        <p><strong>Series:</strong> Aerospace Engineering Textbooks</p>
+                        <p><strong>ISBN:</strong> 978-1-555-43210-9</p>
+                    </div>
+                    
+                    <div style="float: left; width: 68%;">
+                        <h2 class="chapter-title-main">Monograph Abstract</h2>
+                        <p style="margin-bottom: 20px; line-height: 1.5;">
+                            This foundational monograph provides a rigorous treatment of the core principles governing rocket propulsion and space flight. We move systematically from the fundamental conservation laws that yield the **Tsiolkovsky Rocket Equation** to the complex dynamics of **multi-stage vehicle performance** and **interplanetary trajectory design**. Key areas of focus include high-performance LPRE cycles, the mechanics of impulse ($\Delta v$) budgeting, and the application of classical orbital theory.                         </p>
+
+                        <h3 style="font-weight: bold; margin-top: 25px;">The Foundational Law: The Rocket Equation</h3>
+                        <p style="line-height: 1.5;">
+                            All rocket motion is fundamentally governed by the relationship between the change in velocity ($\Delta v$), the effective exhaust velocity ($v_e$), and the mass ratio ($m_0 / m_f$):
+                            <div style="border: 1px solid #2b6cb0; padding: 15px; margin: 15px 0; background-color: #ebf8ff; border-radius: 4px; text-align: center;">
+                                <p style="font-weight: bold; margin-bottom: 10px;">Tsiolkovsky Rocket Equation</p>
+                                $$ \Delta v = v_e \ln\left(\frac{m_0}{m_f}\right) $$
+                            </div>
+                            Where $m_0$ is the initial mass and $m_f$ is the final mass.
+                        </p>
+                    </div>
+                </div>
+            `,
+            'chapter-1': `
+                <h2 class="chapter-title-main">Chapter 1: The Tsiolkovsky Rocket Equation ($\Delta v$)</h2>
+                <p>
+                    The Tsiolkovsky equation, derived from the conservation of momentum in a variable-mass system, is the most crucial concept in rocket science. This chapter details its derivation and its critical dependence on the **Specific Impulse ($I_{sp}$)**, which is the key measure of propellant efficiency.
+                </p>
+                <h3 style="font-weight: bold;">1.2. The Specific Impulse ($I_{sp}$)</h3>
+                <p>
+                    Specific Impulse is mathematically related to the effective exhaust velocity $v_e$ by the acceleration due to standard gravity $g_0$ ($9.80665 \, \text{m/s}^2$):
+                </p>
+                <div style="border: 1px dashed #2b6cb0; padding: 10px; margin: 15px 0; background-color: #f7fafc; border-radius: 4px;">
+                    <p style="font-weight: bold;">Equation 1.1: Specific Impulse Definition</p>
+                    <p style="text-align: center; font-size: 1.2em; margin: 15px 0;">
+                        $$I_{sp} = \frac{v_e}{g_0}$$
+                    </p>
+                    <p style="font-size: small;">A higher $I_{sp}$ indicates more thrust generated per unit of propellant mass flow rate, resulting in a more efficient engine.</p>
+                </div>
+            `,
+            'chapter-2': `
+                <h2 class="chapter-title-main">Chapter 2: Atmospheric Flight and Aerodynamics</h2>
+                <p>
+                    While rockets spend most of their lives in vacuum, the initial ascent through the atmosphere is the most demanding phase, dominated by **aerodynamic drag** ($D$) and **gravity losses** ($g_{loss}$). This chapter covers thrust-to-weight ratio and the phenomenon of Max-Q.
+                </p>
+                <h3 style="font-weight: bold;">2.1. Aerodynamic Drag (D)</h3>
+                <p>
+                    The drag force acting against the vehicle is calculated by the following equation, where $\rho$ is air density, $v$ is velocity, $C_D$ is the drag coefficient, and $A$ is the reference area:
+                </p>
+                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    $$ D = \frac{1}{2} \rho v^2 C_D A $$
+                </div>
+                <p>
+                    The point of maximum dynamic pressure, or Max-Q, is the critical design point where the combined structural and thermal loads on the launch vehicle are highest.
+                </p>
+            `,
+            'chapter-3': `
+                <h2 class="chapter-title-main">Chapter 3: Liquid Propellant Rocket Engines (LPRE)</h2>
+                <p>
+                    LPREs are the workhorses of spaceflight, offering high thrust and the ability to throttle and restart. We analyze the three main cycles: **Gas Generator**, **Staged Combustion**, and **Expander Cycle**.
+                </p>
+                <h3 style="font-weight: bold;">3.1. General Thrust Equation (F)</h3>
+                <p>
+                    The net thrust $F$ produced by a rocket engine is the sum of the momentum thrust and the pressure thrust:
+                </p>
+                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    $$ F = \dot{m} v_e + (p_e - p_0) A_e $$
+                </div>
+                <p>
+                    Where $\dot{m}$ is the mass flow rate, $v_e$ is the exhaust velocity, $p_e$ is the exit pressure, $p_0$ is the ambient pressure, and $A_e$ is the nozzle exit area. Maximum efficiency occurs when $p_e = p_0$ (perfectly expanded).                 </p>
+            `,
+            'chapter-4': `
+                <h2 class="chapter-title-main">Chapter 4: Solid Rocket Boosters (SRBs)</h2>
+                <p>
+                    SRBs provide immense thrust for the initial phase of launch and are characterized by their simplicity and high thrust-to-weight ratio. The thrust profile is determined by the **propellant grain geometry** which dictates the surface area exposed to combustion.
+                </p>
+            `,
+            'chapter-5': `
+                <h2 class="chapter-title-main">Chapter 5: Advanced Electric Propulsion</h2>
+                <p>
+                    Electric propulsion systems (Hall-effect thrusters, Ion drives) offer extremely high Specific Impulse ($I_{sp} \sim 3000-5000 \, \text{s}$) but very low thrust, making them ideal for deep space maneuvers and satellite station-keeping, but not for launch.
+                </p>
+            `,
+            'chapter-6': `
+                <h2 class="chapter-title-main">Chapter 6: Keplerian Orbits and Conic Sections</h2>
+                <p>
+                    Once the rocket leaves the dense atmosphere, its motion is governed by the two-body problem. Orbits are conic sections (circle, ellipse, parabola, hyperbola), defined by their **semi-major axis ($a$)** and **eccentricity ($\epsilon$)**.
+                </p>
+                <h3 style="font-weight: bold;">6.1. The Vis-viva Equation</h3>
+                <p>
+                    The velocity $v$ of an orbiting body at any distance $r$ from the central body is determined by the Vis-viva equation:
+                </p>
+                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    $$ v^2 = \mu \left( \frac{2}{r} - \frac{1}{a} \right) $$
+                </div>
+                <p>
+                    Where $\mu = G M$ is the standard gravitational parameter of the central body. This equation highlights the fundamental relationship between potential and kinetic energy in orbit.
+                </p>
+            `,
+            'chapter-7': `
+                <h2 class="chapter-title-main">Chapter 7: Hohmann Transfers and Rendezvous</h2>
+                <p>
+                    The **Hohmann transfer** is the most fuel-efficient maneuver to move between two co-planar circular orbits. It involves two impulsive burns ($\Delta v_1$ and $\Delta v_2$) at the periapsis and apoapsis of the transfer ellipse.
+                </p>
+            `,
+            'chapter-8': `
+                <h2 class="chapter-title-main">Chapter 8: Structural Loads and Material Science</h2>
+                <p>
+                    Launch vehicle structures must withstand extreme loads: thrust, internal pressure (tanks), aerodynamic pressure, and lateral loads (wind shear). This chapter examines the trade-off between **mass fraction** and **structural integrity**.
+                </p>
+            `,
+            'chapter-9': `
+                <h2 class="chapter-title-main">Chapter 9: Guidance, Navigation, and Control (GNC)</h2>
+                <p>
+                    The GNC system is the "brains" of the rocket, responsible for determining the vehicle's position (Navigation), calculating the required thrust vectors (Guidance), and executing those vectors using actuators (Control). Key components include Inertial Measurement Units (IMUs).
+                </p>
+            `,
+            'chapter-10': `
+                <h2 class="chapter-title-main">Chapter 10: Trajectory Optimization and Staging</h2>
+                <p>
+                    **Optimal Staging** is crucial for maximizing payload. By jettisoning dead mass (spent engines and tanks), the mass ratio $\frac{m_0}{m_f}$ of the subsequent stage is dramatically improved. Optimization often relies on computational techniques to minimize gravity and drag losses.
+                </p>
+                <h3 style="font-weight: bold;">10.1. Sample GNC Loop Code</h3>
+                <p>
+                    A simplified control loop snippet (pseudo-code) illustrating how a guidance system might calculate thrust vectoring:
+                </p>
+                <pre><code>
+// C++ Pseudo-Code: Simplified Pitch Control
+function calculate_thrust_vector(current_pitch, target_pitch, Kp) {
+    // Kp is the proportional gain constant (PID controller P-term)
+    
+    // Calculate the error
+    let pitch_error = target_pitch - current_pitch;
+    
+    // Calculate the required gimbal angle
+    let gimbal_angle = Kp * pitch_error;
+    
+    // Clamp the angle to physical limits
+    gimbal_angle = clamp(gimbal_angle, -MAX_GIMBAL_ANGLE, MAX_GIMBAL_ANGLE);
+    
+    return gimbal_angle; // This angle is sent to the engine actuators
+}
+                </code></pre>
+            `,
+            'bibliography': `
+                <h2 class="chapter-title-main">Bibliography / Cited Standards</h2>
+                <p>
+                    A selection of foundational aerospace engineering references and standards.
+                </p>
+                <ul style="list-style-type: disc; margin-left: 20px;">
+                    <li>Sutton, G. P., & Biblarz, O. (2017). <span style="font-style: italic;">Rocket Propulsion Elements</span> (9th ed.). Wiley.</li>
+                    <li>Vallado, D. A. (2013). <span style="font-style: italic;">Fundamentals of Astrodynamics and Applications</span> (4th ed.). Microcosm Press.</li>
+                    <li>Bate, R. R., Mueller, D. D., & White, J. E. (1971). <span style="font-style: italic;">Fundamentals of Astrodynamics</span>. Dover Publications.</li>
+                    <li>NASA-STD-5001. (2009). Structural Design and Test Factors of Safety for Spaceflight Hardware.</li>
+                </ul>
+            `,
+            'assets': `
+                <h2 class="chapter-title-main">Source Code & Assets</h2>
+                <p>
+                    This is a comprehensive overview of the theoretical concepts. For practical application, you can access the associated computational assets.
+                </p>
+                <div style="margin: 15px 0;">
+                    <a href="javascript:void(0)" onclick="alert('PDF Download not supported in this environment. Imagine downloading a 500-page aerospace engineering textbook!')" style="font-weight: bold; padding: 8px 15px; border: 2px solid #2b6cb0; background-color: #2b6cb0; color: white; display: inline-block; border-radius: 6px; text-decoration: none; transition: opacity 0.2s;">
+                        Download Full Monograph (PDF)
+                    </a>
+                    <p style="margin-top: 10px; font-size: small; color: #718096;">
+                        Supplemental materials (MATLAB/Python simulation code, propellant tables) are referenced in the text.
+                    </p>
+                </div>
+            `
+        };
+
+        // --- Core Navigation and Rendering Functions ---
+
+        function loadPage(pageName) {
+            currentPage = pageName;
+            renderContent();
+            updateActiveLink(pageName);
+            // Scroll to top of content area on navigation
+            window.scrollTo(0, 0); 
+        }
+
+        function renderContent() {
+            const template = contentTemplates[currentPage] || '<h1>Content Not Found</h1>';
+            contentArea.innerHTML = template;
+            // Re-render MathJax content after injecting new HTML
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise([contentArea]).catch((err) => console.error("MathJax error:", err));
+            }
+        }
+
+        function updateActiveLink(pageName) {
+            document.querySelectorAll('#toc-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`[onclick="loadPage('${pageName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            // Load the initial 'home' page content
+            renderContent();
+            updateActiveLink(currentPage);
+        };
+    </script>
+</body>
+</html>
